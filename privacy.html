@@ -8,22 +8,25 @@
     <link rel="canonical" href="https://colordle.org/privacy.html">
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5438842169641403" crossorigin="anonymous"></script>
+    <script>try { var t = localStorage.getItem('colordle_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
     <style>
-        :root { color-scheme: dark; }
-        body {
-            margin: 0; background: #121212; color: #ddd;
+        /* Same theme rule as the game: follows the device, or the choice made in the game's Settings. */
+        :root { color-scheme: dark; --bg: #121212; --text: #dddddd; --strong: #ffffff; --muted: #aaaaaa; --faint: #888888; --line: #333333; --line-soft: #2a2a2a; --accent: #00d2ff; --accent-text: #00d2ff; }
+        @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f4f4f2; --text: #333333; --strong: #1a1a1a; --muted: #5f6368; --faint: #767676; --line: #d4d4d0; --line-soft: #e4e4e1; --accent-text: #007a99; } }
+        :root[data-theme="light"] { color-scheme: light; --bg: #f4f4f2; --text: #333333; --strong: #1a1a1a; --muted: #5f6368; --faint: #767676; --line: #d4d4d0; --line-soft: #e4e4e1; --accent-text: #007a99; }        body {
+            margin: 0; background: var(--bg); color: var(--text);
             font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.65;
         }
         main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
-        h1 { color: #fff; margin: 0 0 4px; font-size: 28px; }
-        .updated { color: #888; font-size: 13px; margin: 0 0 32px; }
-        h2 { color: #fff; font-size: 18px; margin: 36px 0 8px; border-bottom: 1px solid #333; padding-bottom: 6px; }
+        h1 { color: var(--strong); margin: 0 0 4px; font-size: 28px; }
+        .updated { color: var(--faint); font-size: 13px; margin: 0 0 32px; }
+        h2 { color: var(--strong); font-size: 18px; margin: 36px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
         p, li { font-size: 15px; }
         ul { padding-left: 20px; }
-        a { color: #00d2ff; }
+        a { color: var(--accent-text); }
         .back { display: inline-block; margin-bottom: 28px; text-decoration: none; font-weight: bold; }
         button.linklike {
-            background: none; border: 1px solid #00d2ff; color: #00d2ff; border-radius: 6px;
+            background: none; border: 1px solid var(--accent-text); color: var(--accent-text); border-radius: 6px;
             padding: 6px 12px; font-size: 14px; cursor: pointer;
         }
     </style>

@@ -23,27 +23,30 @@
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://colordle.org/how-to-play.html">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0%25' stop-color='red'%3E%3Canimate attributeName='stop-color' values='red;violet;blue;cyan;green;yellow;red' dur='4s' repeatCount='indefinite' /%3E%3C/stop%3E%3Cstop offset='100%25' stop-color='yellow'%3E%3Canimate attributeName='stop-color' values='yellow;red;violet;blue;cyan;green;yellow' dur='4s' repeatCount='indefinite' /%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext y='.9em' font-size='90' font-family='Arial, sans-serif' font-weight='bold' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E"><style>
+    <script>try { var t = localStorage.getItem('colordle_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
     <style>
-        :root { color-scheme: dark; --accent: #00d2ff; }
-        body { margin: 0; background: #121212; color: #ddd; font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.7; }
+        /* Same theme rule as the game: follows the device, or the choice made in the game's Settings. */
+        :root { color-scheme: dark; --bg: #121212; --text: #dddddd; --strong: #ffffff; --muted: #aaaaaa; --faint: #888888; --line: #333333; --line-soft: #2a2a2a; --accent: #00d2ff; --accent-text: #00d2ff; }
+        @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f4f4f2; --text: #333333; --strong: #1a1a1a; --muted: #5f6368; --faint: #767676; --line: #d4d4d0; --line-soft: #e4e4e1; --accent-text: #007a99; } }
+        :root[data-theme="light"] { color-scheme: light; --bg: #f4f4f2; --text: #333333; --strong: #1a1a1a; --muted: #5f6368; --faint: #767676; --line: #d4d4d0; --line-soft: #e4e4e1; --accent-text: #007a99; }        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.7; }
         nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; max-width: 760px; margin: 0 auto; padding: 18px 20px 0; font-size: 14px; }
-        nav a { color: #aaa; text-decoration: none; }
-        nav a.play { color: var(--accent); font-weight: bold; margin-right: auto; }
-        nav a[aria-current] { color: #fff; }
+        nav a { color: var(--muted); text-decoration: none; }
+        nav a.play { color: var(--accent-text); font-weight: bold; margin-right: auto; }
+        nav a[aria-current] { color: var(--strong); }
         main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
-        h1 { color: #fff; font-size: 30px; line-height: 1.25; margin: 10px 0 8px; }
-        .lead { color: #aaa; font-size: 17px; margin: 0 0 28px; }
-        h2 { color: #fff; font-size: 20px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #333; }
-        h3 { color: #eee; font-size: 16px; margin: 22px 0 4px; }
+        h1 { color: var(--strong); font-size: 30px; line-height: 1.25; margin: 10px 0 8px; }
+        .lead { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+        h2 { color: var(--strong); font-size: 20px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+        h3 { color: var(--strong); font-size: 16px; margin: 22px 0 4px; }
         p, li { font-size: 15.5px; }
-        a { color: var(--accent); }
+        a { color: var(--accent-text); }
         table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 10px 0; }
-        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #2a2a2a; vertical-align: top; }
-        th { color: #aaa; font-weight: 600; }
-        .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid #444; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+        th { color: var(--muted); font-weight: 600; }
+        .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid var(--line); }
         .cta { display: inline-block; margin-top: 8px; padding: 10px 18px; background: var(--accent); color: #000; font-weight: bold; border-radius: 6px; text-decoration: none; }
-        footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: #777; }
-        footer a { color: #888; }
+        footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: var(--faint); }
+        footer a { color: var(--faint); }
     </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5438842169641403" crossorigin="anonymous"></script>
@@ -60,7 +63,7 @@
 
 <h2>How the score works</h2>
 <p>Your score is not based on whether the name "sounds" right. It measures how similar the two colors <b>look</b> to the human eye. Colordle converts both colors into the CIELAB color space and computes their perceptual distance with the <b>CIEDE2000</b> formula (often written ΔE<sub>00</sub>). The score is simply:</p>
-<p style="text-align:center; font-size:17px; color:#fff;"><b>score = 100 − ΔE<sub>00</sub></b> &nbsp;(never below 0)</p>
+<p style="text-align:center; font-size:17px; color:var(--strong);"><b>score = 100 − ΔE<sub>00</sub></b> &nbsp;(never below 0)</p>
 <p>So a guess that is visually very close scores in the high 90s, and an opposite color scores near 0. As a rough guide:</p>
 <table>
 <tr><th>Score</th><th>What it means</th></tr>
